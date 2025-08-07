@@ -40,8 +40,8 @@ A comprehensive, production-ready implementation of YOLOv8 object detection with
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/yolov8-object-detection.git
-cd yolov8-object-detection
+git clone https://github.com/shenning00/yolo_object_detection.git
+cd yolo_object_detection
 
 # Create virtual environment
 python -m venv venv
@@ -618,8 +618,8 @@ Contributions are welcome! Please read our [Contributing Guidelines](CONTRIBUTIN
 
 ```bash
 # Clone repo
-git clone https://github.com/yourusername/yolov8-object-detection.git
-cd yolov8-object-detection
+git clone https://github.com/shenning00/yolo_object_detection.git
+cd yolo_object_detection
 
 # Install in development mode
 pip install -e ".[dev]"
@@ -656,8 +656,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📞 Support
 
 - **Documentation**: [Full documentation](https://yolov8-docs.example.com)
-- **Issues**: [GitHub Issues](https://github.com/yourusername/yolov8-object-detection/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/yolov8-object-detection/discussions)
+- **Issues**: [GitHub Issues](https://github.com/shenning00/yolo_object_detection/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/shenning00/yolo_object_detection/discussions)
 - **Email**: support@example.com
 
 ---

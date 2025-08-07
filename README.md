@@ -26,7 +26,7 @@ A comprehensive, production-ready web application for YOLOv8 object detection fe
 ## 🏗️ Architecture
 
 ```
-object_detection/
+yolo_object_detection/
 ├── backend/                    # Python FastAPI backend
 │   ├── api/                   # API endpoints and application
 │   ├── src/                   # Core detection logic
@@ -51,8 +51,8 @@ object_detection/
 #### GPU Version
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd object_detection
+git clone https://github.com/shenning00/yolo_object_detection.git
+cd yolo_object_detection
 
 # Start with GPU support
 docker-compose -f docker-compose.gpu.yml up -d

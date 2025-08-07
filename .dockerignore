@@ -1,0 +1,72 @@
+# Git
+.git
+.gitignore
+
+# Documentation
+*.md
+docs/
+
+# Development files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.*
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Build artifacts
+dist/
+build/
+frontend/dist/
+frontend/build/
+
+# Logs
+*.log
+logs/
+
+# Test files
+tests/
+.pytest_cache/
+coverage/
+.nyc_output
+test_outputs/
+test_results/
+
+# Development tools
+.eslintcache
+*.tsbuildinfo
+
+# Model files (download separately)
+*.pt
+*.onnx
+*.engine
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker files
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# CI/CD
+.github/
+.travis.yml
+.circleci/
+
+# Backup files
+*.bak
+*.backup

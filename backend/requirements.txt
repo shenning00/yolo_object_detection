@@ -1,0 +1,43 @@
+# Core ML/Computer Vision Dependencies
+ultralytics>=8.3.0
+torch>=2.0.0
+torchvision>=0.15.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+pillow>=10.0.0
+
+# API Dependencies
+fastapi>=0.115.0
+uvicorn[standard]>=0.35.0
+python-multipart>=0.0.12
+
+# Configuration and Data Processing
+pyyaml>=6.0.2
+pydantic>=2.0.0
+
+# System Monitoring
+psutil>=6.0.0
+GPUtil>=1.4.0
+
+# Progress Bars
+tqdm>=4.66.0
+
+# Standard Library Extensions (no version needed - built-in)
+# - json
+# - os
+# - sys
+# - time
+# - uuid
+# - datetime
+# - pathlib
+# - typing
+# - io
+# - logging
+# - warnings
+# - dataclasses
+# - argparse
+# - ast
+# - shutil
+# - subprocess
+# - platform
+# - random

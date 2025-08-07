@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # YOLOv8 API Service
+  yolov8-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: yolov8-detection:latest
+    container_name: yolov8-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=/app/models/checkpoints/yolov8n.pt
+      - CONFIG_PATH=/app/models/configs/inference_config.yaml
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - CUDA_VISIBLE_DEVICES=0  # GPU device ID
+    volumes:
+      - ./models:/app/models:ro  # Mount models directory (read-only)
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# Optional services removed (nginx, redis, prometheus, grafana)
+# since deployment/ directory was removed for inference-only setup
+
+networks:
+  default:
+    name: yolov8-network

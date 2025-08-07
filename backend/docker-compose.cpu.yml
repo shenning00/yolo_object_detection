@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # YOLOv8 API Service (CPU-only version)
+  yolov8-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.cpu
+    image: yolov8-detection:cpu
+    container_name: yolov8-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=/app/models/checkpoints/yolov8n.pt
+      - CONFIG_PATH=/app/models/configs/inference_config.yaml
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    volumes:
+      - ./models:/app/models:ro
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 4G
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# Optional nginx service removed since deployment/ directory was removed
+
+networks:
+  default:
+    name: yolov8-network

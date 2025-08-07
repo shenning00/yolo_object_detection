@@ -1,0 +1,25 @@
+model:
+  model_name: yolov8n.pt
+  architecture: yolov8n
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  max_detections: 300
+  num_classes: 80
+
+inference:
+  source: ""
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  max_det: 300
+  device: cuda
+  save_img: true
+  save_txt: true
+  save_conf: false
+  save_crop: false
+  visualize: true
+  batch_size: 1
+  line_thickness: 2
+  hide_labels: false
+  hide_conf: false
+  vid_stride: 1
+  stream_buffer: false

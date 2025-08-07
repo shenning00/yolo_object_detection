@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # YOLOv8 Backend API (CPU-only version)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.cpu
+    image: yolov8-detection:cpu
+    container_name: yolov8-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=/app/models/checkpoints/yolov8n.pt
+      - CONFIG_PATH=/app/models/configs/inference_config.yaml
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - PYTHONPATH=/app
+    volumes:
+      - ./backend/models:/app/models:ro
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 4G
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - yolov8-network
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=/api
+    image: yolov8-frontend:latest
+    container_name: yolov8-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_BASE_URL=/api
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - yolov8-network
+
+networks:
+  yolov8-network:
+    driver: bridge
+    name: yolov8-network
+
+volumes:
+  # Shared volume for model files
+  model_data:
+    driver: local
